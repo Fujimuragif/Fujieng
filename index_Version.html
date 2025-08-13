@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fujimura Engenhar Soluções</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <header>
+        <div class="logo-area">
+            <img src="logo-fujimura.png" alt="Logo Fujimura Engenhar Soluções" class="logo">
+            <h1>Fujimura Engenhar Soluções</h1>
+        </div>
+        <p class="slogan">Especializada em serviços de engenharia para máquinas pesadas, mineração e estruturas metálicas</p>
+    </header>
+    <main>
+        <section class="intro">
+            <div class="background-text">SERVICE</div>
+            <div class="intro-content">
+                <h2>Serviços Oferecidos</h2>
+                <ul>
+                    <li>Projetos de engenharia</li>
+                    <li>Manutenção técnica de máquinas pesadas e equipamentos de mineração</li>
+                    <li>Inspeções técnicas de máquinas pesadas e vistorias veiculares com emissão de laudo e ART</li>
+                    <li>Elaboração de laudos técnicos e pareceres de conformidade com ART</li>
+                    <li>Perícia judicial e extrajudicial</li>
+                    <li>Serviços de usinagem sob medida</li>
+                    <li>Manutenção de lonas para estruturas metálicas de galpões industriais: reparos, ajustes e substituições</li>
+                </ul>
+            </div>
+        </section>
+        <section class="contact">
+            <h2>Informações de Contato</h2>
+            <address>
+                <strong>Endereço:</strong> Avenida Dona Dita, Nº 295, Centro, Santa Terezinha de Goiás - GO<br>
+                <strong>Telefone:</strong> <a href="tel:+5562998568684">(62) 99856-8684</a><br>
+                <strong>WhatsApp:</strong> <a href="https://wa.me/5562982171623" target="_blank">(62) 98217-1623</a><br>
+                <strong>E-mail:</strong> <a href="mailto:contato@fujimuraengenharsolucoes.com.br">contato@fujimuraengenharsolucoes.com.br</a><br>
+                <strong>Website:</strong> <a href="https://fujimuraengenharsolucoes.com.br" target="_blank">fujimuraengenharsolucoes.com.br</a><br>
+                <strong>CNPJ:</strong> 61.487.863/0001-20
+            </address>
+        </section>
+        <section class="quote-section">
+            <h2>Solicite uma Cotação</h2>
+            <form id="quote-form">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="telefone">Telefone/WhatsApp:</label>
+                <input type="text" id="telefone" name="telefone">
+                <label for="servico">Serviço desejado:</label>
+                <select id="servico" name="servico" required>
+                    <option value="">Selecione...</option>
+                    <option value="Projetos de engenharia">Projetos de engenharia</option>
+                    <option value="Manutenção técnica de máquinas pesadas">Manutenção técnica de máquinas pesadas</option>
+                    <option value="Inspeções técnicas e vistorias veiculares">Inspeções técnicas e vistorias veiculares</option>
+                    <option value="Laudos técnicos e pareceres de conformidade">Laudos técnicos e pareceres de conformidade</option>
+                    <option value="Perícia judicial e extrajudicial">Perícia judicial e extrajudicial</option>
+                    <option value="Usinagem sob medida">Usinagem sob medida</option>
+                    <option value="Manutenção de lonas de galpões">Manutenção de lonas de galpões</option>
+                    <option value="Outro">Outro</option>
+                </select>
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+                <button type="submit">Enviar Solicitação</button>
+                <div id="form-status" style="margin-top:10px;"></div>
+            </form>
+        </section>
+        <section class="map-section">
+            <h2>Localização</h2>
+            <div id="map"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Fujimura Engenhar Soluções. Todos os direitos reservados.</p>
+    </footer>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([-14.80311, -49.70659], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'Map &copy; OpenStreetMap contributors',
+        }).addTo(map);
+        L.marker([-14.80311, -49.70659]).addTo(map)
+            .bindPopup('Fujimura Engenhar Soluções<br>Avenida Dona Dita, Nº 295, Centro')
+            .openPopup();
+
+        document.getElementById('quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-status').textContent = 'Sua solicitação foi enviada! Em breve entraremos em contato.';
+            document.getElementById('quote-form').reset();
+        });
+    </script>
+</body>
+</html>
